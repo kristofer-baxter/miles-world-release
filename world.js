@@ -28,16 +28,24 @@ function spin(angle){
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;cancelAnimationFrame(frame);draw()}).observe(cube);
 motion.addEventListener('change',()=>{cancelAnimationFrame(frame);draw()});
 cube.onpointerdown=e=>{
- if(e.button!==0)return;
- down={x:e.clientX,yaw};moved=false;cube.setPointerCapture(e.pointerId);
+ if(!e.isPrimary||e.button!==0)return;
+ down={x:e.clientX,y:e.clientY,yaw,id:e.pointerId};moved=false;
 };
 cube.onpointermove=e=>{
- if(!down)return;
+ if(!down||down.id!==e.pointerId)return;
  const dx=e.clientX-down.x;
- if(Math.abs(dx)>4)moved=true;
- if(moved)spin(down.yaw+dx*.8);
+ if(!moved){
+  const dy=e.clientY-down.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<(e.pointerType==='mouse'?5:10))return;
+  if(Math.abs(dx)<=Math.abs(dy)){down=null;return}
+  moved=true;
+  cube.setPointerCapture(e.pointerId);
+ }
+ spin(down.yaw+dx*.8);
 };
-cube.onpointercancel=cube.onpointerup=()=>{down=null};
+cube.onpointercancel=cube.onpointerup=cube.onlostpointercapture=e=>{
+ if(down?.id===e.pointerId)down=null;
+};
 cube.onkeydown=e=>{
  if(['ArrowLeft','ArrowRight'].includes(e.key)){
   e.preventDefault();spin(target+(e.key==='ArrowLeft'?-90:90));
