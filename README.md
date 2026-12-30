@@ -1,6 +1,6 @@
 # Miles’ World
 
-**Alpha 1.5.1 · Windows x64 · Unreal Engine 5.9 · Source edition**
+**Alpha 1.5.1 · Windows x64 · Unreal Engine 5.9**
 
 ![An Explore player holding cedar boards beside a pond and a cottage](Design/Lake.png)
 
@@ -23,11 +23,15 @@ Build a bridge across Lantern Lake. Bring a fox along to scout the far bank. By 
 
 ## Before you download
 
-This repository contains the **source edition**. You will need the Windows development tools below. The **friends and family playtest** is a separate, invitation-only Windows installer. There is no public installer. See [what’s included](#edition-differences) for differences from the private build.
+[**Download the Windows installer**](https://github.com/kristofer-baxter/miles-world-release/releases/latest/download/MilesWorld-Setup.exe) · [SHA-256](https://github.com/kristofer-baxter/miles-world-release/releases/latest/download/MilesWorld-Setup.exe.sha256) · [Release notes](https://github.com/kristofer-baxter/miles-world-release/releases/latest)
 
-The original game code and accompanying documentation are available under the [MIT License](LICENSE). Unreal Engine is installed separately. See [the scope of the license](NOTICE.md) for exclusions.
+The free alpha is unsigned. Windows may show an unknown publisher. Compare the checksum and back up `%LOCALAPPDATA%\MilesWorld\Saved\SaveGames` before installing. Run **MilesWorld-Setup.exe**, then open **Miles’ World Alpha** from Start. Setup includes the Microsoft Visual C++ runtime. You only need development tools to build from source.
 
-## Run on Windows x64
+See [what’s included](#edition-differences) for differences from the private build.
+
+The original game code and accompanying documentation are available under the [MIT License](LICENSE). Building from source requires a separate Unreal Engine installation. See [the scope of the license](NOTICE.md) for exclusions.
+
+## Build from source on Windows x64
 
 1. Install Unreal Engine 5.9 through the Epic Games Launcher under [Epic's Unreal Engine terms](https://www.unrealengine.com/eula/unreal). Keep the bundled Python Script and Editor Scripting Utilities plugins installed.
 2. In Visual Studio Installer, import the included `.vsconfig` for Visual Studio 2022. It selects C++ game and desktop tools and the Windows SDK.
@@ -106,7 +110,7 @@ This launches the game offscreen on a graphics-capable PC and checks guide progr
 
 ## Edition differences
 
-Game logic, procedural terrain, meshes, music synthesis and material generators are included. The source edition uses a text title and countdown effects. Recorded voices, animal recordings, the classic soundtrack, cover art, local AI chat, Apple TV streaming and the Windows installer are omitted. Some settings for those features may still be visible.
+Game logic, procedural terrain, meshes, music synthesis and material generators are included. The source edition uses a text title and countdown effects. Recorded voices, animal recordings, the classic soundtrack, cover art, local AI chat, and Apple TV streaming are omitted. Some settings for those features may still be visible.
 
 ## What we want to improve next
 
