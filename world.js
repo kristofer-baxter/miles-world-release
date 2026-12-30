@@ -84,7 +84,7 @@ const spark=document.querySelector('.spark');
 const mini=solid.cloneNode(true);
 mini.removeAttribute('id');mini.className='mini';
 spark.append(mini);
-new ResizeObserver(([entry])=>mini.style.setProperty('--edge',entry.contentRect.width+'px')).observe(spark);
+new ResizeObserver(([entry])=>mini.style.setProperty('--edge',entry.contentRect.width+'px')).observe(mini);
 const landscape=document.querySelector('.land');
 landscape.onpointermove=e=>{
  if(motion.matches||e.pointerType!=='mouse')return;
